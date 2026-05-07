@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+/>
+
+<title>schizophrenia.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=IBM+Plex+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+/* =========================
+   THEME
+========================= */
+
+:root{
+
+    --bg:#020202;
+    --bg2:#0a0a0a;
+
+    --card:rgba(12,12,12,.74);
+
+    --text:#ffffff;
+    --muted:#7c7c7c;
+
+    --line:rgba(255,255,255,.07);
+
+    --glow:
+        0 0 8px rgba(255,255,255,.34),
+        0 0 24px rgba(255,255,255,.12),
+        0 0 60px rgba(255,255,255,.04);
+
+    --radius:28px;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    background:
+        radial-gradient(circle at top left,#111111 0%,#050505 45%,#000000 100%);
+
+    color:var(--text);
+
+    font-family:'Space Grotesk',sans-serif;
+
+    position:relative;
+}
+
+/* =========================
+   ASCII BACKGROUND
+========================= */
+
+.ascii{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    opacity:.08;
+    pointer-events:none;
+    z-index:0;
+
+    font-family:'IBM Plex Mono',monospace;
+}
+
+.row{
+    white-space:nowrap;
+
+    color:#fff;
+
+    font-size:11px;
+    line-height:14px;
+
+    animation:move linear infinite;
+}
+
+@keyframes move{
+
+    from{
+        transform:translateX(0px);
+    }
+
+    to{
+        transform:translateX(-50%);
+    }
+}
+
+/* =========================
+   SCANLINES
+========================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,.03),
+            rgba(255,255,255,.03) 1px,
+            transparent 2px,
+            transparent 4px
+        );
+
+    pointer-events:none;
+
+    opacity:.12;
+
+    z-index:1;
+}
+
+/* =========================
+   GLOW ORBS
+========================= */
+
+.orb{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:.12;
+
+    pointer-events:none;
+}
+
+.orb1{
+
+    width:280px;
+    height:280px;
+
+    background:#ffffff;
+
+    top:-100px;
+    left:-80px;
+
+    animation:float1 10s ease-in-out infinite;
+}
+
+.orb2{
+
+    width:320px;
+    height:320px;
+
+    background:#707070;
+
+    bottom:-120px;
+    right:-100px;
+
+    animation:float2 14s ease-in-out infinite;
+}
+
+@keyframes float1{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(40px);
+    }
+}
+
+@keyframes float2{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-50px);
+    }
+}
+
+/* =========================
+   APP
+========================= */
+
+.app{
+
+    position:relative;
+    z-index:5;
+
+    width:100%;
+    max-width:520px;
+
+    margin:auto;
+
+    min-height:100dvh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    padding:22px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.top{
+
+    margin-bottom:20px;
+}
+
+.mini{
+
+    font-size:.72rem;
+
+    font-family:'IBM Plex Mono',monospace;
+
+    letter-spacing:3px;
+
+    opacity:.75;
+
+    text-shadow:var(--glow);
+}
+
+.logo{
+
+    margin-top:10px;
+
+    font-size:3.2rem;
+    font-weight:700;
+
+    line-height:1;
+
+    letter-spacing:-2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #bdbdbd,
+            #6d6d6d
+        );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    filter:drop-shadow(0 0 12px rgba(255,255,255,.14));
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+    position:relative;
+
+    background:var(--card);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:var(--radius);
+
+    overflow:hidden;
+
+    backdrop-filter:blur(30px);
+
+    padding:22px;
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,.7),
+        inset 0 1px 0 rgba(255,255,255,.04),
+        0 0 80px rgba(255,255,255,.03);
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            140deg,
+            rgba(255,255,255,.08),
+            transparent 35%,
+            transparent 70%,
+            rgba(255,255,255,.04)
+        );
+
+    pointer-events:none;
+}
+
+/* =========================
+   NAME
+========================= */
+
+.name{
+
+    font-size:2rem;
+    font-weight:700;
+
+    margin-bottom:18px;
+
+    line-height:1.1;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #cfcfcf
+        );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:var(--glow);
+
+    animation:flicker 4s infinite;
+}
+
+@keyframes flicker{
+
+    0%,18%,22%,25%,53%,57%,100%{
+        opacity:1;
+    }
+
+    20%,24%,55%{
+        opacity:.78;
+    }
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid{
+
+    display:grid;
+    gap:14px;
+}
+
+.line{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    gap:14px;
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+
+    padding-bottom:11px;
+}
+
+.label{
+
+    color:var(--muted);
+
+    font-size:.72rem;
+
+    letter-spacing:2px;
+
+    font-family:'IBM Plex Mono',monospace;
+}
+
+.value{
+
+    max-width:68%;
+
+    text-align:right;
+
+    line-height:1.4;
+
+    font-weight:500;
+}
+
+/* =========================
+   TERMINAL
+========================= */
+
+.terminal{
+
+    margin-top:18px;
+
+    background:rgba(0,0,0,.45);
+
+    border:1px solid rgba(255,255,255,.06);
+
+    border-radius:16px;
+
+    padding:14px;
+
+    font-family:'IBM Plex Mono',monospace;
+
+    font-size:.78rem;
+
+    color:#ffffff;
+
+    overflow:hidden;
+
+    text-shadow:var(--glow);
+}
+
+.cursor{
+
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+
+    50%{
+        opacity:0;
+    }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-top:18px;
+}
+
+button{
+
+    flex:1;
+
+    border:none;
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:18px;
+
+    padding:15px;
+
+    font-size:.95rem;
+    font-weight:700;
+
+    transition:.25s ease;
+
+    font-family:'Space Grotesk',sans-serif;
+}
+
+.primary{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #8d8d8d
+        );
+
+    color:#000;
+
+    box-shadow:
+        0 0 18px rgba(255,255,255,.22),
+        0 0 50px rgba(255,255,255,.08);
+}
+
+.secondary{
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.06);
+
+    color:#ffffff;
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+}
+
+button:active{
+
+    transform:scale(.97);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+    margin-top:16px;
+
+    text-align:center;
+
+    color:var(--muted);
+
+    font-size:.72rem;
+
+    letter-spacing:2px;
+
+    font-family:'IBM Plex Mono',monospace;
+}
+
+/* =========================
+   IOS SAFE AREAS
+========================= */
+
+@supports (padding:max(0px)){
+
+    .app{
+
+        padding-left:max(22px, env(safe-area-inset-left));
+        padding-right:max(22px, env(safe-area-inset-right));
+        padding-top:max(22px, env(safe-area-inset-top));
+        padding-bottom:max(22px, env(safe-area-inset-bottom));
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ASCII BACKGROUND -->
+
+<div class="ascii" id="ascii"></div>
+
+<!-- GLOW -->
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- APP -->
+
+<div class="app">
+
+    <!-- HEADER -->
+
+    <div class="top">
+
+        <div class="mini">
+            [ SOCIAL ENGINEERING HUNTER ]
+        </div>
+
+        <div class="logo">
+            schizophrenia.
+        </div>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="card">
+
+        <div class="name" id="name">
+            loading...
+        </div>
+
+        <div class="grid">
+
+            <div class="line">
+                <div class="label">AGE</div>
+                <div class="value" id="age"></div>
+            </div>
+
+            <div class="line">
+                <div class="label">PROFESSION</div>
+                <div class="value" id="job"></div>
+            </div>
+
+            <div class="line">
+                <div class="label">ADDRESS</div>
+                <div class="value" id="address"></div>
+            </div>
+
+            <div class="line">
+                <div class="label">CITY</div>
+                <div class="value" id="city"></div>
+            </div>
+
+            <div class="line">
+                <div class="label">ZIP CODE</div>
+                <div class="value" id="zip"></div>
+            </div>
+
+            <div class="line">
+                <div class="label">EMAIL</div>
+                <div class="value" id="email"></div>
+            </div>
+
+            <div class="line">
+                <div class="label">HOBBIES</div>
+                <div class="value" id="hobbies"></div>
+            </div>
+
+            <div class="line">
+                <div class="label">ALIAS</div>
+                <div class="value" id="alias"></div>
+            </div>
+
+        </div>
+
+        <!-- TERMINAL -->
+
+        <div class="terminal" id="terminal">
+            > constructing psychological profile<span class="cursor">▋</span>
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <button class="primary" onclick="generateIdentity()">
+                GENERATE
+            </button>
+
+            <button class="secondary" onclick="copyIdentity()">
+                COPY
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        DETACHED // UNTETHERED // UNMADE
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   ASCII GENERATOR
+========================= */
+
+const ascii = document.getElementById("ascii");
+
+const chars = "01<>[]{}▓▒░#/+=:;";
+
+for(let i=0;i<60;i++){
+
+    const row = document.createElement("div");
+
+    row.className = "row";
+
+    row.style.animationDuration =
+        (20 + Math.random()*40) + "s";
+
+    let line = "";
+
+    for(let j=0;j<320;j++){
+
+        line += chars[
+            Math.floor(Math.random()*chars.length)
+        ];
+    }
+
+    row.textContent = line;
+
+    ascii.appendChild(row);
+}
+
+/* =========================
+   DATA
+========================= */
+
+const firstNames = [
+
+"Lucas","Nathan","Hugo","Enzo","Louis",
+"Jules","Léo","Tom","Noah","Gabriel",
+
+"Emma","Jade","Lina","Clara","Chloé",
+"Camille","Manon","Sarah","Lola","Inès"
+
+];
+
+const lastNames = [
+
+"Martin","Bernard","Dubois","Thomas",
+"Robert","Richard","Petit","Durand",
+"Moreau","Laurent","Simon","Michel",
+"Lefebvre","Garcia","Roux","Fournier",
+"Girard"
+
+];
+
+const jobs = [
+
+"Étudiant en informatique",
+"Alternant développeur",
+"Serveur",
+"Vendeur en boutique",
+"Assistant administratif",
+"Technicien réseau",
+"Graphiste junior",
+"Community manager",
+"Préparateur de commandes",
+"Étudiant en droit",
+"Livreur",
+"Agent d’accueil"
+
+];
+
+const streets = [
+
+"Rue Victor Hugo",
+"Avenue Jean Jaurès",
+"Rue Nationale",
+"Rue de Paris",
+"Rue Pasteur",
+"Boulevard Gambetta",
+"Rue Voltaire",
+"Avenue République",
+"Rue des Écoles",
+"Avenue des Lilas"
+
+];
+
+const cities = [
+
+["Paris","75011"],
+["Lille","59000"],
+["Lyon","69007"],
+["Marseille","13006"],
+["Toulouse","31000"],
+["Bordeaux","33000"],
+["Nice","06000"],
+["Nantes","44000"],
+["Montpellier","34000"],
+["Strasbourg","67000"]
+
+];
+
+const hobbies = [
+
+"Gaming",
+"Photographie",
+"Programmation",
+"Musculation",
+"Cinéma",
+"Montage vidéo",
+"Running",
+"Musique électronique",
+"Voyages",
+"Skate",
+"Basket",
+"Mode"
+
+];
+
+const aliases = [
+
+"disassembled",
+"disillusioned",
+"dismantled",
+"disconnected",
+"detached",
+"desolate",
+"forsaken",
+"forgotten",
+"hollowed",
+"fractured",
+"distorted",
+"decaying",
+"collapsing",
+"unraveling",
+"fading",
+"eroding",
+"withering",
+"vanishing",
+"breaking",
+"estranged",
+"severed",
+"unmoored",
+"undone",
+"displaced",
+"unbound",
+"untethered",
+"misaligned",
+"outcast",
+"forswearing",
+"unspoken",
+"unseeing",
+"unhealed",
+"unrested",
+"unrecalled",
+"unburied",
+"unsealed",
+"unformed",
+"unmade"
+
+];
+
+/* =========================
+   HELPERS
+========================= */
+
+function rand(arr){
+
+    return arr[
+        Math.floor(Math.random()*arr.length)
+    ];
+}
+
+function randomAge(){
+
+    return Math.floor(Math.random()*4)+18;
+}
+
+function streetNumber(){
+
+    return Math.floor(Math.random()*180)+1;
+}
+
+/* =========================
+   GENERATE
+========================= */
+
+function generateIdentity(){
+
+    const first = rand(firstNames);
+    const last = rand(lastNames);
+
+    const cityData = rand(cities);
+
+    const city = cityData[0];
+    const zip = cityData[1];
+
+    const address =
+        streetNumber() + " " + rand(streets);
+
+    const selected = [];
+
+    while(selected.length < 3){
+
+        const hobby = rand(hobbies);
+
+        if(!selected.includes(hobby)){
+
+            selected.push(hobby);
+        }
+    }
+
+    const email =
+
+        first.toLowerCase() +
+        "." +
+        last.toLowerCase() +
+        (Math.floor(Math.random()*90)+10) +
+        "@gmail.com";
+
+    document.getElementById("name").textContent =
+        first + " " + last;
+
+    document.getElementById("age").textContent =
+        randomAge() + " years";
+
+    document.getElementById("job").textContent =
+        rand(jobs);
+
+    document.getElementById("address").textContent =
+        address;
+
+    document.getElementById("city").textContent =
+        city;
+
+    document.getElementById("zip").textContent =
+        zip;
+
+    document.getElementById("email").textContent =
+        email;
+
+    document.getElementById("hobbies").textContent =
+        selected.join(" • ");
+
+    document.getElementById("alias").textContent =
+        rand(aliases);
+
+    document.getElementById("terminal").innerHTML =
+        "> profile generated // memory fracture stable<span class='cursor'>▋</span>";
+}
+
+/* =========================
+   COPY
+========================= */
+
+function copyIdentity(){
+
+    const text = `
+
+schizophrenia.
+
+Name: ${document.getElementById("name").textContent}
+Age: ${document.getElementById("age").textContent}
+Profession: ${document.getElementById("job").textContent}
+Address: ${document.getElementById("address").textContent}
+City: ${document.getElementById("city").textContent}
+Zip Code: ${document.getElementById("zip").textContent}
+Email: ${document.getElementById("email").textContent}
+Hobbies: ${document.getElementById("hobbies").textContent}
+Alias: ${document.getElementById("alias").textContent}
+
+`;
+
+    navigator.clipboard.writeText(text);
+
+    const btn = document.querySelector(".secondary");
+
+    btn.innerHTML = "COPIED";
+
+    setTimeout(()=>{
+
+        btn.innerHTML = "COPY";
+
+    },1200);
+}
+
+/* =========================
+   INITIAL LOAD
+========================= */
+
+generateIdentity();
+
+</script>
+
+</body>
+</html>
